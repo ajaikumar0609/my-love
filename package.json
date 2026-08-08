@@ -1,0 +1,38 @@
+{
+  "name": "avaloda-oru-hi",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-media.js",
+    "prebuild": "node scripts/sync-media.js",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-router": "^1.45.0",
+    "@tanstack/react-start": "^1.168.40",
+    "@tanstack/router-plugin": "^1.168.27",
+    "@tanstack/start-plugin": "^1.111.2",
+    "@tanstack/start-vite-plugin": "^1.91.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.3.19",
+    "gsap": "^3.12.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.5"
+  }
+}
