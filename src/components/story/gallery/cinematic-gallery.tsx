@@ -20,6 +20,46 @@ const ROMANTIC_QUOTES = [
   "in your eyes, I found my home.",
 ];
 
+function LazyGalleryVideo({ src, className }: { src: string; className?: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            videoRef.current?.play().catch(() => {});
+          } else {
+            videoRef.current?.pause();
+          }
+        });
+      },
+      { rootMargin: "150px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="w-full h-full bg-neutral-950">
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className={cn("w-full h-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100", className)}
+      />
+    </div>
+  );
+}
+
 export function CinematicGallery() {
   const [filter, setFilter] = useState<"all" | "photo" | "video">("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -261,20 +301,13 @@ export function CinematicGallery() {
                         )}
                       >
                         {item.type === "video" ? (
-                          <video
-                            src={item.url}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="auto"
-                            className="w-full h-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-                          />
+                          <LazyGalleryVideo src={item.url} />
                         ) : (
                           <img
                             src={item.url}
                             alt={item.title ?? "Featured romantic memory"}
                             loading="lazy"
+                            decoding="async"
                             className={cn(
                               "w-full h-full transition-transform duration-700 ease-out group-hover:scale-105",
                               isVideoCall ? "object-contain bg-black" : "object-cover"
@@ -317,20 +350,13 @@ export function CinematicGallery() {
                         )}
                       >
                         {item.type === "video" ? (
-                          <video
-                            src={item.url}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="auto"
-                            className="w-full h-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-                          />
+                          <LazyGalleryVideo src={item.url} />
                         ) : (
                           <img
                             src={item.url}
                             alt="Memory"
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         )}
@@ -376,6 +402,7 @@ export function CinematicGallery() {
                           src={stk.url}
                           alt="Memory photo stack"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </motion.div>
@@ -404,20 +431,13 @@ export function CinematicGallery() {
                         )}
                       >
                         {item.type === "video" ? (
-                          <video
-                            src={item.url}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="auto"
-                            className="w-full h-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-                          />
+                          <LazyGalleryVideo src={item.url} />
                         ) : (
                           <img
                             src={item.url}
                             alt="Memory"
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         )}

@@ -75,6 +75,46 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function LazyBackgroundVideo({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            videoRef.current?.play().catch(() => {});
+          } else {
+            videoRef.current?.pause();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="w-full h-full">
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="w-full h-full object-cover grayscale contrast-125 filter blur-[1.5px] scale-105"
+      />
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Chapter shell — GSAP Pinned Scene Architecture                      */
 /* ------------------------------------------------------------------ */
@@ -140,18 +180,13 @@ export function ChapterShell({
         {bgMedia && (
           <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-25">
             {bgMedia.type === "video" ? (
-              <video
-                src={bgMedia.url}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover grayscale contrast-125 filter blur-[1.5px] scale-105"
-              />
+              <LazyBackgroundVideo src={bgMedia.url} />
             ) : (
               <img
                 src={bgMedia.url}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover grayscale contrast-125 filter blur-[1.5px] scale-105"
               />
             )}
